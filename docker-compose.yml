@@ -1,0 +1,19 @@
+services:
+  db:
+    # Dùng MariaDB 11.4 khớp với bản dump phpMyAdmin trong database/cvproof.sql
+    # Tương thích hoàn toàn với MySQL JDBC driver (mysql-connector-j) trên Spring Boot
+    image: mariadb:11.4
+    container_name: cvproof-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-changeme}
+      MARIADB_DATABASE: ${DB_NAME:-cvproof}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - cvproof_db_data:/var/lib/mysql
+      - ./database/cvproof.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+
+volumes:
+  cvproof_db_data:
