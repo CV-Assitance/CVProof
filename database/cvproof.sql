@@ -96,13 +96,19 @@ CREATE TABLE `cvreview` (
   `id` int(11) NOT NULL,
   `cv_id` int(11) NOT NULL,
   `job_post_id` int(11) DEFAULT NULL,
+  `target_role` varchar(100) DEFAULT NULL COMMENT 'Vị trí ứng tuyển người dùng tự nhập khi không chọn tin tuyển dụng',
   `overall_score` tinyint(4) NOT NULL,
   `content_score` tinyint(4) NOT NULL,
   `skills_score` tinyint(4) NOT NULL,
   `formatting_score` tinyint(4) NOT NULL,
   `clarity_score` tinyint(4) NOT NULL,
   `report` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`report`)),
-  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  CONSTRAINT `chk_review_overall` CHECK (`overall_score` between 0 and 100),
+  CONSTRAINT `chk_review_content` CHECK (`content_score` between 0 and 100),
+  CONSTRAINT `chk_review_skills` CHECK (`skills_score` between 0 and 100),
+  CONSTRAINT `chk_review_formatting` CHECK (`formatting_score` between 0 and 100),
+  CONSTRAINT `chk_review_clarity` CHECK (`clarity_score` between 0 and 100)
 ) ;
 
 -- --------------------------------------------------------
