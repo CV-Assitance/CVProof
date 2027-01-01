@@ -1,0 +1,20 @@
+NGUYỄN VĂN MẪU (CV giả, chỉ dùng để thử)
+Email: mau@example.com
+
+MỤC TIÊU
+Tìm vị trí Java Backend Intern để học hỏi kinh nghiệm.
+
+HỌC VẤN
+Sinh viên năm 3 ngành Kỹ thuật phần mềm, GPA 7.2/10
+
+KỸ NĂNG
+Java, MySQL, HTML, CSS, làm việc nhóm, chăm chỉ
+
+DỰ ÁN
+Website bán sách (nhóm 4 người)
+- Làm backend
+- Dùng Java và MySQL
+- Website chạy tốt
+
+SỞ THÍCH
+Nghe nhạc, đá bóng
